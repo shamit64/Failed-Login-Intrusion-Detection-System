@@ -114,7 +114,7 @@ Nov  1 10:05:40 host sshd[1016]: Accepted password for root from 203.0.113.45 po
 python3 -m unittest discover tests -v
 ```
 
-GitHub Actions runs the same tests on Linux and Windows with Python 3.9 and 3.13 on every push.
+GitHub Actions runs the same tests on Linux and Windows with Python 3.11 and 3.13 on every push.
 
 ## Project structure
 
