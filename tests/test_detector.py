@@ -95,6 +95,15 @@ class TestCommandLine(unittest.TestCase):
         self.assertIn("SUCCESS_AFTER_BRUTE_FORCE: 203.0.113.45", r.stdout)
         self.assertIn("Alerts raised:     5", r.stdout)
 
+    def test_singular_wording(self):
+        log = os.path.join(ROOT, "sample_logs", "sample_auth.log")
+        r = subprocess.run([sys.executable, os.path.join(ROOT, "failed_login_ids.py"), log, "--year", "2026"],
+                           capture_output=True, text=True)
+        self.assertIn("203.0.113.45 - 1 event between", r.stdout)
+        self.assertIn(" 1 failure\n", r.stdout)
+        self.assertNotIn(" 1 failures", r.stdout)
+        self.assertNotIn(" 1 events", r.stdout)
+
 
 if __name__ == "__main__":
     unittest.main()
