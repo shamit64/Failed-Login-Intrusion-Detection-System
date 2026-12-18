@@ -1,5 +1,7 @@
 # Failed Login Intrusion Detection System
 
+[![CI](https://github.com/shamit64/Failed-Login-Intrusion-Detection-System/actions/workflows/ci.yml/badge.svg)](https://github.com/shamit64/Failed-Login-Intrusion-Detection-System/actions/workflows/ci.yml)
+
 A lightweight, host-based **intrusion detection system (IDS)** written in Python that scans authentication logs for **repeated failed login attempts** and raises alerts for brute-force attacks, password spraying, targeted account attacks and — most importantly — **a successful login right after an attack**.
 
 No external libraries. One file. Runs on Windows, Linux and macOS with Python 3.7+.
@@ -112,6 +114,8 @@ Nov  1 10:05:40 host sshd[1016]: Accepted password for root from 203.0.113.45 po
 python3 -m unittest discover tests -v
 ```
 
+GitHub Actions runs the same tests on Linux and Windows with Python 3.11 and 3.13 on every push.
+
 ## Project structure
 
 ```
@@ -121,6 +125,7 @@ Failed-Login-Intrusion-Detection-System/
 │   └── sample_auth.log       # sample log with 4 simulated attacks
 ├── tests/
 │   └── test_detector.py      # unit + end-to-end tests
+├── .github/workflows/ci.yml  # runs the tests on every push
 ├── docs/
 │   └── demo_output.png
 ├── README.md

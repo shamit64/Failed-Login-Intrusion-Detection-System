@@ -89,7 +89,8 @@ class Alert:
 
     def __str__(self):
         extra = ", ".join(f"{k}={v}" for k, v in self.details.items())
-        return (f"[{self.severity}] {self.kind}: {self.subject} - {self.count} events "
+        noun = "event" if self.count == 1 else "events"
+        return (f"[{self.severity}] {self.kind}: {self.subject} - {self.count} {noun} "
                 f"between {self.first_seen} and {self.last_seen}"
                 + (f" ({extra})" if extra else ""))
 
@@ -294,7 +295,8 @@ def main():
         top = sorted(det.fail_by_ip.items(), key=lambda kv: kv[1], reverse=True)[:5]
         for ip, cnt in top:
             mark = "  <-- flagged" if ip in det.flagged_ips else ""
-            print(f"  {ip:<18} {cnt:>5} failures{mark}")
+            noun = "failure" if cnt == 1 else "failures"
+            print(f"  {ip:<18} {cnt:>5} {noun}{mark}")
 
     # Non-zero exit code when alerts exist, handy for cron/CI.
     return 1 if all_alerts else 0
